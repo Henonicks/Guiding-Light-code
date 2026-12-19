@@ -175,7 +175,7 @@ void cfg::init_bot() {
 		configure_listener("../http_server/config.hfg");
 		topgg_cluster = bot;
 		auto* const listener = new dpptgg::listener(TOPGG_WEBHOOK_LISTEN_IP, TOPGG_WEBHOOK_LISTEN_PORT, secrets,
-			send_vote_info, std::bind_back(serve_random_request, "../http_server/resources/"),
+			send_vote_info, {},
 			topgg_cluster
 		);
 		listener->on_log(topgg_log);
