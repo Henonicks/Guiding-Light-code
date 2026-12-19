@@ -37,7 +37,7 @@ struct the_best_middleware_ever_made {
 					try {
 						log("Trying to redirect.");
 						henifig::config_t const redirect_config(redirect_path.string());
-						response.redirect(redirect_config["Location"]);
+						response.redirect(redirect_path.filename() / redirect_config["Location"]);
 						response.end();
 					}
 					catch (henifig::parse_exception const& e) {
