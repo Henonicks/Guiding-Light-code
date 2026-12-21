@@ -1,19 +1,10 @@
 #include "http_server/topgg_listener.hpp"
-#include "http_server/crow_server.hpp"
 
 int main(const int argc, char* argv[]) {
 	exec_subcommands(argc, argv);
 	cfg::read_config("../../Guiding_Light_Config/config.hfg");
 	configure_listener("../config.hfg");
-	configure_website("../config.hfg");
 	cfg::init_logs();
-
-	std::thread crow_thread([] {
-		crow::App <the_best_middleware_ever_made> app;
-		app.port(WEBSITE_LISTEN_PORT).run();
-		explode(f_success);
-	});
-	crow_thread.detach();
 
 	topgg_cluster = new dpp::cluster();
 	gor_client = new gor::poker(GL_ON_RAILS_TOKEN, topgg_cluster);

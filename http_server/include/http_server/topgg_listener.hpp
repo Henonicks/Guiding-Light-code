@@ -31,6 +31,7 @@ inline void configure_listener(std::string_view const path) {
 }
 
 inline dpp::job send_vote_info(dpptgg::topgg_request const& request) {
+	request.request->set_status(500);
 	dpptgg::vote_types const vote_type = request.vote_type;
 	log(std::format("top.gg vote with type {}", cast <int16_t>(vote_type)));
 	int16_t const weight = std::max(request.vote_weight, cast <uint8_t>(1));
@@ -59,4 +60,5 @@ inline dpp::job send_vote_info(dpptgg::topgg_request const& request) {
 	topgg_cluster->execute_webhook(DISCORD_TOPGG_WEBHOOK, dpp::message(DISCORD_TOPGG_WEBHOOK.channel_id,
 		std::format("{0} {1}", dpp::utility::user_mention(user_id), weight))
 	);
+	request.request->set_status(200);
 }

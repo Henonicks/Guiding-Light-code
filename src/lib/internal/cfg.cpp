@@ -17,7 +17,6 @@
 #include "guiding_light/helpers/format.tpp"
 
 #include "http_server/topgg_listener.hpp"
-#include "http_server/crow_server.hpp"
 
 dpp::emoji build_emoji(const henifig::value_map& config) {
 	const std::string_view name = config.at("name");
